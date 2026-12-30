@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Mutfak</string>
+    <string name="title_activity_main">Mutfak</string>
+    <string name="package_name">com.mutfak.app</string>
+    <string name="custom_url_scheme">com.mutfak.app</string>
+</resources>

@@ -1,0 +1,18 @@
+{
+  "name": "mutfak",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Evde yemek, envanter, butce ve market fiyat kiyaslama uygulamasi",
+  "author": "Cencen <cerenyalcnkaya01@gmail.com>",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "sync": "cap sync android",
+    "apk": "cap sync android && cd android && gradlew.bat assembleDebug",
+    "test": "node -e \"const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');for(const dir of ['www/js','tools']){for(const f of fs.readdirSync(dir)){if(f.endsWith('.js'))execFileSync(process.execPath,['--check',path.join(dir,f)],{stdio:'inherit'});}}JSON.parse(fs.readFileSync('www/manifest.json','utf8'));if(!fs.existsSync('www/index.html'))throw new Error('Missing www/index.html');console.log('All syntax and manifest checks passed.');\""
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/cli": "^9.1.1",
+    "@capacitor/core": "^9.1.1"
+  }
+}

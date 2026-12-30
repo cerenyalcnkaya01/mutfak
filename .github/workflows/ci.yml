@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check JS syntax
+        run: |
+          for file in www/js/*.js tools/*.js; do
+            echo "Checking $file"
+            node --check "$file"
+          done
+
+      - name: Validate web entry files
+        run: |
+          test -f www/index.html
+          test -f www/manifest.json
+          node -e "JSON.parse(require('fs').readFileSync('www/manifest.json', 'utf8')); console.log('manifest.json is valid JSON');"
